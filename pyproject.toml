@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stctool"
+description = "esptool-like command-line programmer for STC 8051/STC8/STC15/STC32 MCUs"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "stctool contributors" }]
+keywords = ["stc", "8051", "stc8", "stc15", "stc32", "isp", "flash", "esptool"]
+dependencies = ["pyserial>=3.5"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[dependency-groups]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+stctool = "stctool.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "stctool.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["stctool*"]
+
+[tool.setuptools.package-data]
+stctool = ["data/*.json"]
